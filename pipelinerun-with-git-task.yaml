@@ -20,7 +20,7 @@ spec:
             
             # 3. The path to the Task definition file within the repo
             - name: path
-              value: mytask.yaml
+              value: echo-message-task.yaml
         
         # Pass the parameter expected by the remote 'echo-message-task'
         params:
