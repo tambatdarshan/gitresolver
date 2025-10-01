@@ -1,0 +1,28 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: remote-task-run-
+spec:
+  pipelineSpec:
+    tasks:
+      - name: run-remote-task
+        # Use the Tekton Resolver to fetch the Task definition from Git
+        taskRef:
+          resolver: git
+          params:
+            # 1. The full URL of the Git repository
+            - name: url
+              value: https://github.com/tambatdarshan/gitresolver.git
+            
+            # 2. The revision (branch, tag, or commit hash)
+            - name: revision
+              value: main # Replace with your target branch or tag (e.g., v1.0.0)
+            
+            # 3. The path to the Task definition file within the repo
+            - name: path
+              value: tasks/echo-message.yaml
+        
+        # Pass the parameter expected by the remote 'echo-message-task'
+        params:
+          - name: message
+            value: "Task retrieved successfully using the Git Resolver!"
