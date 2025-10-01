@@ -1,0 +1,22 @@
+# tasks/echo-message.yaml in your remote Git repository
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: echo-message-task
+spec:
+  # Define a single parameter for the message to display
+  params:
+    - name: message
+      type: string
+      description: The message to be echoed.
+      default: "Hello from the remote Task!"
+  
+  # Define the single step to execute
+  steps:
+    - name: echo
+      image: alpine/git:latest
+      script: |
+        #!/usr/bin/env sh
+        echo "--- Remote Task Execution Started ---"
+        echo "The message is: $(params.message)"
+        echo "--- Remote Task Execution Finished ---"
